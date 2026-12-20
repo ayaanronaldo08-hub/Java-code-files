@@ -39,9 +39,8 @@ public class L32A1 {
         arr[min] = temp;
 
 
-        selectionSort(arr, ++ind);
+        return(selectionSort(arr, ++ind));
 
-        return arr;
     }
 
     public static void main(String[] args) {
