@@ -3,21 +3,21 @@ import java.util.Arrays;
 public class L32A1 {
 
     public static int traverse(int[] arr, int ind){
-        int min = arr[ind];
+        int index = ind;
 
-        for (int i = 0; i < arr.length; i++){
-            if (arr[i] < arr[ind]){
-                min = arr[i];
+        for (int i = ind+1; i < arr.length; i++){
+            if (arr[i] < arr[index]){
+                index = i;
             }
         }
 
-        return min;
+        return index;
     }
 
     public static boolean checkOrder(int[] arr){
         boolean check = true;
 
-        for (int i = 0; i < arr.length; i = i+2){
+        for (int i = 0; i < arr.length-1; i++){
             if (arr[i] > arr[i+1]){
                 check = false;
                 return check;
@@ -28,19 +28,18 @@ public class L32A1 {
     }
 
     public static int[] selectionSort(int[] arr, int ind){
-        /*if (ind == arr.length){
-            selectionSort(arr, 0);
-        }*/
-
-        if (ind == arr.length){
+        if (ind >= arr.length - 1 || L32A1.checkOrder(arr)) {
             return arr;
         }
 
         int min = L32A1.traverse(arr, ind);
 
-        arr[ind] = min;
+        int temp = arr[ind];
+        arr[ind] = arr[min];
+        arr[min] = temp;
 
-        selectionSort(arr, ind++);
+
+        selectionSort(arr, ++ind);
 
         return arr;
     }
