@@ -2,7 +2,7 @@ import java.util.Arrays;
 
 public class L33A1 {
     public static int[] insertionSort(int[] arr, int i) {
-        if (arr == null || arr.length <= 1 || i >= arr.length) {
+        if (arr.length <= 1 || i >= arr.length) {
             return arr;
         }
 
