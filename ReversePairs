@@ -1,0 +1,79 @@
+import java.util.Scanner;
+
+public class ReversePairs {
+    public static int countSplit(int[] arr, int l, int m, int r){
+        int count = 0;
+        int k = m + 1;
+        for (int x = l; x <= m; x++){
+            while (k <= r && (long) arr[x] > 2L * arr[k]){
+                k++;
+            }
+            count += k - (m + 1);
+        }
+        return count;
+    }
+
+    public static void merge(int[] arr, int l, int m, int r){
+        int n1 = m - l + 1;
+        int n2 = r - m;
+
+        int[] L = new int[n1];
+        int[] R = new int[n2];
+
+        for (int i = 0; i < n1; i++){
+            L[i] = arr[l + i];
+        }
+
+        for (int i = 0; i < n2; i++){
+            R[i] = arr[m + 1 + i];
+        }
+
+        int j = 0;
+        int k = 0;
+        int i = l;
+
+        while (j < n1 && k < n2){
+            if (L[j] <= R[k]){
+                arr[i] = L[j];
+                j++;
+            } else {
+                arr[i] = R[k];
+                k++;
+            }
+            i++;
+        }
+
+        while (j < n1){
+            arr[i] = L[j];
+            j++;
+            i++;
+        }
+
+        while (k < n2){
+            arr[i] = R[k];
+            k++;
+            i++;
+        }
+    }
+
+    public static int sort(int[] arr, int l, int r){
+        if (l >= r){
+            return 0;
+        }
+        int m = l + (r - l) / 2;
+        int count = sort(arr, l, m) + sort(arr, m + 1, r);
+        count += countSplit(arr, l, m, r);
+        merge(arr, l, m, r);
+        return count;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        for (int i = 0; i < n; i++){
+            arr[i] = sc.nextInt();
+        }
+        System.out.println(sort(arr, 0, n - 1));
+    }
+}
