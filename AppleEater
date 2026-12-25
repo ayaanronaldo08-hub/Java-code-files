@@ -1,0 +1,80 @@
+import java.util.Scanner;
+
+public class AppleEater {
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[][] apples = new int[n][3];
+        for (int i = 0; i < n; i++){
+            int x = sc.nextInt();
+            int y = sc.nextInt();
+            apples[i][0] = y;
+            apples[i][1] = x;
+            apples[i][2] = i;
+        }
+        quickSort(apples,0,n - 1);
+        int[] eaten = new int[n];
+        int pos = 0;
+        int rowNum = 0;
+        int start = 0;
+        while (start < n){
+            int end = start;
+            while (end + 1 < n && apples[end + 1][0] == apples[start][0]){
+                end++;
+            }
+            if (rowNum % 2 == 0){
+                for (int k = start; k <= end; k++){
+                    eaten[apples[k][2]] = pos;
+                    pos++;
+                }
+            } else {
+                for (int k = end; k >= start; k--){
+                    eaten[apples[k][2]] = pos;
+                    pos++;
+                }
+            }
+            rowNum++;
+            start = end + 1;
+        }
+        for (int i = 0; i < n; i++){
+            System.out.println(eaten[i]);
+        }
+    }
+
+    public static void quickSort(int[][] arr, int low, int high){
+        if (low >= high){
+            return;
+        }
+        int p = partition(arr,low,high);
+        quickSort(arr,low,p - 1);
+        quickSort(arr,p + 1,high);
+    }
+
+    public static int partition(int[][] arr, int low, int high){
+        int mid = (low + high) / 2;
+        int[] swap = arr[mid];
+        arr[mid] = arr[high];
+        arr[high] = swap;
+        int[] pivot = arr[high];
+        int i = low;
+        for (int j = low; j < high; j++){
+            if (before(arr[j],pivot)){
+                int[] temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+                i++;
+            }
+        }
+        int[] temp = arr[i];
+        arr[i] = arr[high];
+        arr[high] = temp;
+        return i;
+    }
+
+    public static boolean before(int[] a, int[] b){
+        if (a[0] != b[0]){
+            return a[0] < b[0];
+        }
+        return a[1] < b[1];
+    }
+}
